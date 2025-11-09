@@ -7,13 +7,13 @@ class Video {
   final String thumbnailUrl;
   final String videoUrl;
 
-  Video({required this.title, required this.thumbnailUrl, required this.videoUrl});
+  const Video({required this.title, required this.thumbnailUrl, required this.videoUrl});
 }
 
 class VideosScreen extends StatelessWidget {
   const VideosScreen({super.key});
 
-  final List<Video> dummyVideos = [
+  final List<Video> dummyVideos = const [
     Video(
       title: 'Introduction to Homeopathy by Dr. Verma',
       thumbnailUrl: 'https://via.placeholder.com/150/A7D7C5/FFFFFF?text=Video+1',
@@ -102,15 +102,15 @@ class VideosScreen extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-              child: CachedNetworkImage(
-                imageUrl: video.thumbnailUrl,
-                placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
-                width: double.infinity,
-                height: 180,
-                fit: BoxFit.cover,
+              child: Container(
+              width: double.infinity,
+              height: 180,
+              color: Colors.grey[200],
+              child: const Center(
+                child: FlutterLogo(size: 100),
               ),
             ),
+          ),
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Text(

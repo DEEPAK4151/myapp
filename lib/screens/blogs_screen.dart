@@ -7,13 +7,13 @@ class Blog {
   final String imageUrl;
   final String content; // For simplicity, we'll just share the title and image URL for now.
 
-  Blog({required this.title, required this.imageUrl, required this.content});
+  const Blog({required this.title, required this.imageUrl, required this.content});
 }
 
 class BlogsScreen extends StatelessWidget {
   const BlogsScreen({super.key});
 
-  final List<Blog> dummyBlogs = [
+  final List<Blog> dummyBlogs = const [
     Blog(
       title: 'Understanding Homeopathy: A Beginner\'s Guide',
       imageUrl: 'https://via.placeholder.com/150/A7D7C5/FFFFFF?text=Blog+1',
@@ -58,13 +58,13 @@ class BlogsScreen extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-            child: CachedNetworkImage(
-              imageUrl: blog.imageUrl,
-              placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
+            child: Container(
               width: double.infinity,
               height: 180,
-              fit: BoxFit.cover,
+              color: Colors.grey[200],
+              child: const Center(
+                child: FlutterLogo(size: 100),
+              ),
             ),
           ),
           Padding(

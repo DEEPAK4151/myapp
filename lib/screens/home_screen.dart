@@ -13,13 +13,12 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildSectionTitle(context, 'Book Consultation'),
-            _buildConsultationCard(context),
-            const SizedBox(height: 24),
             _buildSectionTitle(context, 'Welcome to Heal with Homeopathy'),
             _buildWelcomeText(context),
             const SizedBox(height: 24),
-            // Add more sections as needed for the home screen
+            _buildSectionTitle(context, 'About Dr. S.N. Verma'),
+            _buildAboutDrVerma(context),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -35,60 +34,6 @@ class HomeScreen extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: Colors.teal[700],
             ),
-      ),
-    );
-  }
-
-  Widget _buildConsultationCard(BuildContext context) {
-    return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            Text(
-              'Step 1: Pay ₹300',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: Colors.green[700],
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            QrImageView(
-              data: 'upi://pay?pa=your_upi_id@bank&pn=Dr. S.N. Verma&am=300&cu=INR', // Replace with actual UPI ID
-              version: QrVersions.auto,
-              size: 200.0,
-              gapless: false,
-              backgroundColor: Colors.white,
-              foregroundColor: Colors.black,
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Step 2: Share your health issue',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: Colors.green[700],
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            _buildGradientButton(
-              context,
-              'Contact Dr. Verma on WhatsApp',
-              () async {
-                final Uri whatsappUri = Uri.parse(
-                    'https://wa.me/91XXXXXXXXXX?text=Hello Dr. Verma, I have paid ₹300 for consultation. My health issue is: [Your Health Issue]. My contact number is: [Your Contact Number].'); // Replace with actual WhatsApp number
-                if (await canLaunchUrl(whatsappUri)) {
-                  await launchUrl(whatsappUri);
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Could not launch WhatsApp')),
-                  );
-                }
-              },
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -109,6 +54,30 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               'Dr. S.N. Verma is a renowned homeopathy doctor and YouTuber, dedicated to providing holistic health solutions. Explore our app to book consultations, read insightful health blogs, watch informative videos, and learn more about Dr. Verma\'s approach to wellness.',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAboutDrVerma(BuildContext context) {
+    return Card(
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      child: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Dr. S.N. Verma has over 20 years of experience in classical homeopathy. He is passionate about educating people on natural health and has a popular YouTube channel where he shares his knowledge.',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'His approach focuses on treating the individual as a whole, addressing the root cause of illness rather than just the symptoms. He believes in empowering patients with knowledge to take control of their health.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],

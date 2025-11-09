@@ -6,6 +6,7 @@ import 'package:myapp/screens/home_screen.dart';
 import 'package:myapp/screens/blogs_screen.dart';
 import 'package:myapp/screens/videos_screen.dart';
 import 'package:myapp/screens/about_screen.dart';
+import 'package:myapp/screens/book_appointment_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -60,7 +61,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const BlogsScreen(),
     const VideosScreen(),
-    const AboutScreen(),
+    const BookAppointmentScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -94,8 +95,8 @@ class _MainScreenState extends State<MainScreen> {
             label: 'Videos',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.info),
-            label: 'About',
+            icon: Icon(Icons.calendar_today),
+            label: 'Book',
           ),
         ],
         currentIndex: _selectedIndex,
